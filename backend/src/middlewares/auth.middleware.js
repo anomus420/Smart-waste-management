@@ -47,4 +47,28 @@ const protect = async (req, res, next) => {
   }
 };
  
-module.exports = { protect };
+/**
+ * optionalAuth
+ * Attaches user to req.user if a valid token exists,
+ * but allows guest requests through without throwing 401.
+ */
+const optionalAuth = async (req, res, next) => {
+  try {
+    const token = extractToken(req);
+    if (!token) {
+      return next();
+    }
+
+    const decoded = verifyToken(token);
+    const user = await User.findById(decoded.id).select('-password');
+    if (user && !user.isBlocked) {
+      req.user = user;
+    }
+    next();
+  } catch (error) {
+    // If token is invalid or expired, continue as guest
+    next();
+  }
+};
+
+module.exports = { protect, optionalAuth };

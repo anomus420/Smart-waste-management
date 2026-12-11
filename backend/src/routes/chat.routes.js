@@ -1,8 +1,9 @@
 const express = require('express');
 const router  = express.Router();
-const { protect } = require('../middlewares/auth.middleware');
-const { chat }    = require('../controllers/chatController');
+const { optionalAuth } = require('../middlewares/auth.middleware');
+const { chat }         = require('../controllers/chatController');
 
-router.post('/', protect, chat);
+// Allow both logged-in users and guests to interact with the support chatbot
+router.post('/', optionalAuth, chat);
 
 module.exports = router;

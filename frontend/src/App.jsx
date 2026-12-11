@@ -44,8 +44,8 @@ export default function App() {
             <ToastProvider>
               <ThemeProvider>
                 <AppContent />
+                <WasteAssistant />
               </ThemeProvider>
-              <WasteAssistant />
             </ToastProvider>
           </ComplaintProvider>
         </NotificationProvider>
