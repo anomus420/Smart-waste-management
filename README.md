@@ -1,6 +1,7 @@
 # 🌿 Smart Waste Management System
 
-A full-stack **MERN + Real-Time + AI-Assisted** civic waste management platform that empowers citizens to report waste issues, schedule doorstep e-waste pickups, locate nearby recycling centers, earn Eco Points, and get instant waste-disposal guidance — backed by a complete municipal Admin Dashboard.
+Built a full-stack Smart Waste Management System (MERN + PWA) that enables citizens to report geo-tagged waste complaints with photo uploads, schedule doorstep e-waste pickups, locate nearby recycling centers on an interactive Leaflet map, and earn Eco Points. Integrated EcoBot, a 24/7 AI assistant powered by the Google Gemini API (with a zero-cost local MongoDB fallback) supporting English and Hinglish, alongside a full Admin Dashboard with real-time Socket.io, Email (Nodemailer), and SMS (Twilio) notifications, JWT + Google OAuth 2.0 security, and Light/Dark mode support.
+
 
 ---
 
